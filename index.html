@@ -39,6 +39,7 @@ h3{font-size:18px;font-weight:600;margin:0 0 4px}p{margin:0 0 12px;max-width:62c
 .full{font-size:clamp(48px,10vw,104px);font-weight:600;letter-spacing:-.04em;line-height:1;text-align:center;margin:40px 0 8px;max-width:none}.full span{color:var(--k);transition:opacity .4s}.again{text-align:center;max-width:none;margin:0 0 28px}
 #re{font:500 15px Inter,system-ui,sans-serif;padding:9px 16px;border:1px solid #bbb;border-radius:9px;background:#fff;color:#111;cursor:pointer}#re:hover{border-color:#111}
 .w1 .nib.x i,.w2 .nib.y i{background:#f1f1f1;color:#6b6b6b}.w1 .pk.x,.w2 .pk.y,.w1 .full .x,.w2 .full .y{opacity:0}
+.ca{display:flex;align-items:center;gap:12px;margin-top:22px;padding:10px 10px 10px 16px;border:1px solid #dcdcdc;border-radius:10px}.ca span{font-size:14px;color:#5c5c5c}.ca code{flex:1;font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}#cp{min-width:76px;font:500 14px Inter,system-ui,sans-serif;padding:9px 12px;border:1px solid #bbb;border-radius:8px;background:#fff;color:#111;cursor:pointer}#cp:hover{border-color:#111}
 pre{margin:16px 0;padding:16px 18px;background:#f4f4f4;border-radius:10px;font:15px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 #eq{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,20px);font-size:28px;color:#777;margin:26px 0 14px}
 #eq img{display:block;width:clamp(84px,22vw,210px);aspect-ratio:1;object-fit:cover;border-radius:10px;outline:1px solid rgba(0,0,0,.12);outline-offset:-1px}
@@ -49,7 +50,8 @@ pre{margin:16px 0;padding:16px 18px;background:#f4f4f4;border-radius:10px;font:1
 <section class="hero"><div><h1>HUSOTHY</h1>
 <p class="lead">16 of the biggest memes of 2026, merged into one.</p>
 <p>AI merged them in pairs until only one was left. All 31 images are stored on Solana, so everyone can trace it back to the 16 it came from.</p>
-<div class="btns"><a class="btn k" href="https://solscan.io/token/7UGD2GDTqdyQyiZaMHRGbE8EAyzP4cKxySw6h4zBe9uV">See it on Solana</a><a class="btn" href="https://github.com/Husothy/husothy">GitHub</a></div></div><img id="hero" src="img/husothy.jpg" alt="A round white animal with black cow patches, a yellow kitten face with a black moustache and a toothy grin, and a pineapple leaf crown, hugging an orange plush orangutan in the snow"></section>
+<div class="ca"><span>Coin</span><code id="ca">4Bcc5yd6sQd2dUNXVucqRgRzPLqfjBc4W4smzqpzpump</code><button id="cp" type="button" aria-label="Copy coin address">Copy</button></div>
+<div class="btns"><a class="btn k" href="https://pump.fun/coin/4Bcc5yd6sQd2dUNXVucqRgRzPLqfjBc4W4smzqpzpump">pump.fun</a><a class="btn" href="https://solscan.io/token/7UGD2GDTqdyQyiZaMHRGbE8EAyzP4cKxySw6h4zBe9uV">See the image on Solana</a><a class="btn" href="https://github.com/Husothy/husothy">GitHub</a></div></div><img id="hero" src="img/husothy.jpg" alt="A round white animal with black cow patches, a yellow kitten face with a black moustache and a toothy grin, and a pineapple leaf crown, hugging an orange plush orangutan in the snow"></section>
 <section class="top"><h2 style="margin-bottom:8px">16, 8, 4, 2, 1</h2><p>Click any image to see what it was made from.</p><div id="tree"></div><div id="eq"></div><p id="say" aria-live="polite"></p></section>
 <section><h2>How it works</h2><ol class="steps">
 <li><h3>1. Merge</h3><p>AI turned two memes into one new character. 16 became 8, then 4, then 2, then 1.</p></li>
@@ -90,5 +92,6 @@ let job=0;const wait=t=>new Promise(r=>setTimeout(r,t)),calm=matchMedia('(prefer
 async function play(){const me=++job;li.forEach(e=>e.className='');sec.classList.add('w1','w2');
  for(let t=0;t<48;t++){if(me!==job)return;li.forEach((e,i)=>e.className=t<32&&i===t>>1?'run':'');bt.forEach((e,i)=>e.textContent=t>=32+i||t===47?real[i]:Math.random()<.5?0:1);await wait(60)}
  for(const k of[1,2]){await wait(550);if(me!==job)return;sec.classList.remove('w'+k)}}
+$('cp').onclick=async()=>{const b=$('cp');try{await navigator.clipboard.writeText($('ca').textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren($('ca'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1600)};
 $('re').onclick=()=>calm?mark():play();if(calm)$('re').hidden=true;else new IntersectionObserver((e,x)=>{if(e[0].isIntersecting){x.disconnect();play()}},{threshold:.6}).observe(nl);
 }</script></body></html>
